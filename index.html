@@ -86,26 +86,28 @@ nav .btn{min-height:44px;padding:9px 18px;font-size:14px}
 /* Abertura */
 .hero{padding:150px 0 0;overflow:hidden;background:radial-gradient(ellipse at 10% 5%,rgba(38,125,95,.24),transparent 42%),radial-gradient(ellipse at 88% 45%,rgba(98,82,178,.24),transparent 45%)}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(159,212,188,.05) 1px,transparent 1px) 0 0/74px 74px,linear-gradient(90deg,rgba(159,212,188,.05) 1px,transparent 1px) 0 0/74px 74px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;min-height:540px}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;min-height:590px}
 h1{font-size:clamp(42px,5.5vw,76px);line-height:1.02;letter-spacing:-.06em;font-weight:700}
 h1 em{background:linear-gradient(105deg,#d8f8e8,var(--mint) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
 .lead{font-size:clamp(17px,1.6vw,20px);color:#c4d1ca;max-width:33em;margin:26px 0 34px}
 .acts{display:flex;flex-wrap:wrap;gap:14px}
-.vis{position:relative;height:500px;display:grid;place-items:center}
-.vis .ring{position:absolute;border-radius:50%;border:1px solid rgba(151,224,188,.17);animation:spin 40s linear infinite}
-.vis .ring::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--mint);top:14.6%;left:14.6%;translate:-50% -50%;box-shadow:0 0 16px rgba(140,240,196,.6)}
-.vis .r1{width:480px;height:480px}
-.vis .r2{width:370px;height:370px;border:1px dashed rgba(176,164,255,.3);animation-direction:reverse;animation-duration:55s}
-.vis .r2::after{background:var(--violet);box-shadow:0 0 16px rgba(176,164,255,.6)}
-.panel{position:relative;width:min(430px,88%);border-radius:18px;padding:22px 24px 20px;background:linear-gradient(135deg,rgba(40,37,70,.86),rgba(13,25,27,.86));border-color:rgba(191,181,255,.28);transform:perspective(1000px) rotateY(-7deg) rotateX(3deg)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero h1{animation:revela .75s cubic-bezier(.2,.7,.2,1) both}
+.hero .btn-line{background:#0d1716}
+.hero .lead{animation:sobe .7s .2s cubic-bezier(.2,.8,.2,1) both}
+.hero .acts{animation:sobe .7s .32s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 em{background-image:linear-gradient(105deg,#d8f8e8,var(--mint) 22%,var(--violet) 52%,var(--mint) 80%,#d8f8e8);background-size:180% 100%;animation:brilho 6s linear infinite}
+.vis{position:relative;height:580px;display:grid;place-items:center;perspective:1100px}
+.halo{position:absolute;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(116,99,212,.42),rgba(70,170,128,.2) 45%,transparent 70%);animation:pulsa 4.5s ease-in-out infinite}
+.panel{position:relative;width:min(410px,84%);border-radius:18px;padding:22px 24px 20px;background:linear-gradient(135deg,rgba(40,37,70,.9),rgba(13,25,27,.9));border-color:rgba(191,181,255,.34);transform:rotateY(var(--ry,-8deg)) rotateX(var(--rx,4deg))}
 .panel svg{overflow:visible;margin:16px 0 10px;width:100%;height:auto}
 .panel .row{display:flex;justify-content:space-between;font:13px var(--mono);color:#c9c4e8}
 .panel .row b{font-weight:500;color:var(--mint)}
-.draw{stroke-dasharray:1;animation:draw 2.4s .3s ease-out both}
-.chip{position:absolute;display:flex;align-items:center;gap:9px;padding:10px 15px;border-radius:12px;font-size:14px;font-weight:600}
+.chip{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:9px;padding:10px 15px;border-radius:12px;font-size:14px;font-weight:600;white-space:nowrap;will-change:transform}
+.vis .glass{backdrop-filter:none;-webkit-backdrop-filter:none}
+.vis .chip{background:linear-gradient(140deg,rgba(30,56,47,.95),rgba(14,24,28,.95))}
 .chip .ic{width:18px;height:18px;color:var(--mint)}
-.c1{top:52px;left:0}.c2{top:96px;right:0}.c3{bottom:52px;left:8%}
-.c2 .ic{color:var(--violet)}
+.chip:nth-of-type(even) .ic{color:var(--violet)}
 .slogan{position:relative;border-top:1px solid var(--line);margin-top:40px;padding:24px 0;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 26px;font-size:clamp(16px,2vw,23px);font-weight:600;letter-spacing:-.02em}
 .slogan b{color:var(--mint);font-weight:700}
 .slogan span+span b{color:var(--violet)}
@@ -263,6 +265,10 @@ dialog .x{position:absolute;right:0;top:-56px;width:46px;height:46px;border-radi
 
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .js .rv.in{opacity:1;transform:none}
+@keyframes pulsa{50%{transform:scale(1.18);opacity:.65}}
+@keyframes brilho{to{background-position:-225% 0}}
+@keyframes revela{from{opacity:0;transform:translateY(34px);clip-path:inset(-10% 100% -20% 0)}to{opacity:1;transform:none;clip-path:inset(-10% -5% -20% 0)}}
+@keyframes sobe{from{opacity:0;transform:translateY(24px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes belt{to{transform:translateX(-50%)}}
@@ -276,7 +282,7 @@ section{padding:92px 0}
 .hero-grid,.proc .wrap,.about .wrap,.maps,.duo{grid-template-columns:1fr}
 .head{grid-template-columns:1fr;margin-bottom:38px}
 .cards{grid-template-columns:1fr 1fr}
-.vis{height:440px}
+.vis{height:500px}
 .about .wrap{gap:44px}
 .about figure{aspect-ratio:4/3}
 .box{padding:40px;grid-template-columns:230px 1fr;gap:36px}
@@ -296,11 +302,10 @@ nav .btn{min-height:50px;margin-top:8px;font-size:16px}
 .hero{padding-top:108px}
 .hero-grid{gap:10px}
 .acts .btn{width:100%}
-.vis{height:380px}
-.vis .r1{width:360px;height:360px}.vis .r2{width:280px;height:280px}
-.panel{width:92%;padding:18px;transform:none}
-.chip{font-size:13px;padding:8px 12px}
-.c1{top:26px}.c2{top:44px}.c3{bottom:26px}
+.vis{height:410px}
+.halo{width:320px;height:320px}
+.panel{width:80%;padding:16px}
+.chip{font-size:13px;padding:8px 11px}
 .slogan{margin-top:12px;flex-direction:column;align-items:center}
 .cards{grid-template-columns:1fr;gap:14px}
 .radar{--r:122px;margin:60px auto 40px}
@@ -358,6 +363,7 @@ dialog .vid{width:100%}
 
 <main id="conteudo">
 <section class="hero">
+<canvas id="fluxo" aria-hidden="true"></canvas>
 <div class="wrap hero-grid">
 <div>
 <p class="kicker">Assessoria de Marketing de Performance</p>
@@ -366,18 +372,19 @@ dialog .vid{width:100%}
 <div class="acts"><a class="btn btn-main" href="#auditoria">Auditoria gratuita <svg class="ic"><use href="#i-seta"/></svg></a><a class="btn btn-line" href="#solucoes">Ver soluções</a></div>
 </div>
 <div class="vis" aria-hidden="true">
-<div class="ring r1"></div><div class="ring r2"></div>
+<span class="halo"></span>
 <div class="panel glass">
-<svg viewBox="0 0 380 190" fill="none"><defs><linearGradient id="gl" x1="0" x2="1"><stop stop-color="#b0a4ff"/><stop offset="1" stop-color="#8cf0c4"/></linearGradient><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#8cf0c4" stop-opacity=".26"/><stop offset="1" stop-color="#8cf0c4" stop-opacity="0"/></linearGradient></defs>
+<svg viewBox="0 0 380 190" fill="none"><defs><linearGradient id="gl" x1="0" x2="1"><stop stop-color="#b0a4ff"/><stop offset="1" stop-color="#8cf0c4"/></linearGradient><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#8cf0c4" stop-opacity=".3"/><stop offset="1" stop-color="#8cf0c4" stop-opacity="0"/></linearGradient></defs>
 <path d="M0 47h380M0 95h380M0 143h380" stroke="rgba(255,255,255,.07)"/>
-<path d="M4 172C50 166 66 148 104 150S160 128 196 118 254 98 284 68 340 28 374 16V190H4z" fill="url(#ga)"/>
-<path class="draw" pathLength="1" d="M4 172C50 166 66 148 104 150S160 128 196 118 254 98 284 68 340 28 374 16" stroke="url(#gl)" stroke-width="3.500" stroke-linecap="round"/>
-<circle cx="4" cy="172" r="6" fill="#b0a4ff"/><circle cx="374" cy="16" r="7" fill="#8cf0c4"/><circle cx="374" cy="16" r="13" stroke="#8cf0c4" stroke-opacity=".45"/></svg>
+<path id="g-barras" stroke="url(#gl)" stroke-opacity=".24" stroke-width="13" d="M20 190V168M54 190V160M88 190V152M122 190V148M156 190V136M190 190V120M224 190V108M258 190V90M292 190V64M326 190V40M360 190V22"/>
+<path id="g-area" d="M4 172C50 166 66 148 104 150S160 128 196 118 254 98 284 68 340 28 374 16V190H4z" fill="url(#ga)"/>
+<path id="g-linha" d="M4 172C50 166 66 148 104 150S160 128 196 118 254 98 284 68 340 28 374 16" stroke="url(#gl)" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="4" cy="172" r="6" fill="#b0a4ff"/><circle id="g-onda" cx="374" cy="16" r="13" stroke="#8cf0c4" stroke-opacity=".45"/><circle id="g-ponta" cx="374" cy="16" r="7" fill="#8cf0c4"/></svg>
 <div class="row"><span>Atenção</span><b>Faturamento</b></div>
 </div>
-<div class="chip glass c1"><svg class="ic"><use href="#i-clique"/></svg>Tráfego</div>
-<div class="chip glass c2"><svg class="ic"><use href="#i-funil"/></svg>Conversão</div>
-<div class="chip glass c3"><svg class="ic"><use href="#i-volta"/></svg>Retenção</div>
+<div class="chip glass" style="transform:translate(-50%,-50%) translate(-150px,-200px)"><svg class="ic"><use href="#i-clique"/></svg>Tráfego</div>
+<div class="chip glass" style="transform:translate(-50%,-50%) translate(150px,-180px)"><svg class="ic"><use href="#i-funil"/></svg>Conversão</div>
+<div class="chip glass" style="transform:translate(-50%,-50%) translate(140px,200px)"><svg class="ic"><use href="#i-volta"/></svg>Retenção</div>
 </div>
 </div>
 <div class="wrap slogan"><span>PW é <b>performance</b></span><span>Performance é <b>venda</b></span></div>
@@ -516,6 +523,74 @@ burger.addEventListener('click', () => abre(!menu.classList.contains('open')));
 menu.addEventListener('click', e => { if (e.target.closest('a')) abre(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape') abre(false); });
 addEventListener('scroll', rola, { passive: true }); rola();
+
+// Abertura: chão de pontos em movimento e gráfico vivo
+if (!calmo) (() => {
+  const hero = $('.hero'), cv = $('#fluxo'), c = cv.getContext('2d'), vis = $('.vis'), painel = $('.panel'), chips = $$('.chip', vis);
+  const barras = $('#g-barras'), area = $('#g-area'), linha = $('#g-linha'), ponta = $('#g-ponta'), onda = $('#g-onda');
+  const MENTA = [140, 240, 196], VIOLETA = [176, 164, 255];
+  const mistura = k => MENTA.map((m, i) => Math.round(m + (VIOLETA[i] - m) * k)).join(',');
+  let W, H, cx, cy, vw, vh, cols, cores, mx = 0, my = 0, ax = 0, ay = 0, id = 0, antes = 0, t = 0, leve = 1, soma = 0, qtd = 0;
+  const medir = () => {
+    const h = hero.getBoundingClientRect(), v = vis.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, leve < 1 ? 1 : 1.75);
+    W = h.width; H = h.height; vw = v.width; vh = v.height; cx = v.left - h.left + vw / 2; cy = v.top - h.top + vh / 2;
+    cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0);
+    cols = Math.round((W < 760 ? 34 : 72) * leve); cores = Array.from({ length: cols }, (_, i) => 'rgb(' + mistura(i / (cols - 1)) + ')');
+  };
+  const relevo = () => {
+    const lin = 24, piso = H - (W < 760 ? 108 : 82), hz = H * .65, larg = (W < 760 ? 150 : 105) / leve;
+    for (let j = 0; j < lin; j++) {
+      const z = 1 + (lin - j - (t * 1.5) % 1) * .2, f = 1 / z, some = Math.min(1, (z - 1) * 2.2) * Math.min(1, f * 2.4), fila = j - Math.floor(t * 1.5);
+      for (let i = 0; i < cols; i++) {
+        const x = (i - (cols - 1) / 2) * larg * .55, y = Math.sin(i * .33 + t * 1.9) * 52 + Math.cos(fila * .5 + i * .16) * 44;
+        const px = W / 2 + (x - ax * 90) * f, py = hz + (H * .46 - y) * f - ay * 14;
+        if (px < 0 || px > W || py > piso) continue;
+        c.globalAlpha = Math.min(1, (piso - py) / 45) * Math.min(1, some * (.42 + (y + 96) / 192 * .95)); c.fillStyle = cores[i];
+        const r = Math.max(1.3, 4.6 * f); c.fillRect(px, py, r, r);
+      }
+    }
+  };
+  // Trilho por onde os rótulos giram
+  const trilho = () => {
+    c.globalAlpha = .3; c.strokeStyle = cores[cols >> 1]; c.lineWidth = 1.2;
+    c.beginPath(); c.ellipse(cx + ax * 20, cy + ay * 14, Math.min(vw / 2 - 58, 235), vh * .4, 0, 0, 7); c.stroke(); c.globalAlpha = 1;
+  };
+  const alt = x => { const k = (x - 4) / 370; return 172 - 150 * k ** 1.55 + Math.sin(k * 11 - t * 2.4) * 11 * Math.sin(k * Math.PI) + Math.sin(k * 23 - t * 3.7) * 4 * Math.sin(k * Math.PI) + Math.sin(t * 1.9) * 6 * k; };
+  const grafico = () => {
+    const ate = 1 - (1 - Math.min(1, t / 2)) ** 3, fim = 4 + 370 * Math.max(.02, ate); let d = 'M4 172', b = '';
+    for (let x = 14; x < fim; x += 10) d += 'L' + x + ' ' + alt(x).toFixed(1);
+    const y = alt(fim); d += 'L' + fim.toFixed(1) + ' ' + y.toFixed(1);
+    linha.setAttribute('d', d); area.setAttribute('d', d + 'V190H4z');
+    for (let x = 20; x <= 360; x += 34) b += 'M' + x + ' 190V' + (190 - (190 - alt(x)) * ate * (.8 + .14 * Math.sin(t * 2.6 + x))).toFixed(1);
+    barras.setAttribute('d', b);
+    const bat = (t * .8) % 1;
+    for (const o of [ponta, onda]) { o.setAttribute('cx', fim); o.setAttribute('cy', y); }
+    onda.setAttribute('r', 8 + bat * 24); onda.setAttribute('stroke-opacity', .8 * (1 - bat));
+  };
+  const orbita = () => {
+    const rx = Math.min(vw / 2 - 58, 235), ry = vh * .4;
+    chips.forEach((el, i) => {
+      const a = t * .42 + i * Math.PI * 2 / 3 - 2.3, f = Math.sin(a);
+      el.style.transform = 'translate(-50%,-50%) translate(' + (Math.cos(a) * rx + ax * 20).toFixed(1) + 'px,' + (f * ry + ay * 14).toFixed(1) + 'px) scale(' + (.96 + f * .12).toFixed(3) + ')';
+      el.style.opacity = (.86 + f * .14).toFixed(2);
+    });
+    painel.style.setProperty('--ry', (Math.sin(t * .7) * 9 + ax * 14).toFixed(2) + 'deg');
+    painel.style.setProperty('--rx', (Math.cos(t * .55) * 5 - ay * 10).toFixed(2) + 'deg');
+  };
+  const quadro = agora => {
+    const dt = Math.max(0, Math.min(.05, (agora - antes) / 1000 || 0)); antes = agora; t += dt;
+    // Aparelho lento: reduz a quantidade de pontos uma vez
+    if (leve === 1 && t > 1.5) { soma += dt; if (++qtd === 60) { if (soma / 60 > .027) { leve = .55; medir(); } soma = qtd = 0; } }
+    ax += (mx - ax) * .06; ay += (my - ay) * .06;
+    c.clearRect(0, 0, W, H); relevo(); trilho(); grafico(); orbita();
+    id = requestAnimationFrame(quadro);
+  };
+  medir(); new ResizeObserver(medir).observe(hero);
+  hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; } });
+  hero.addEventListener('pointerleave', () => { mx = my = 0; });
+  // Só anima enquanto a abertura está na tela
+  new IntersectionObserver(es => { cancelAnimationFrame(id); if (es[es.length - 1].isIntersecting) { antes = performance.now(); id = requestAnimationFrame(quadro); } }).observe(hero);
+})();
 
 // Logos: a segunda cópia fecha o ciclo da esteira
 const lista = $('.belt ul'), copia = lista.cloneNode(true);
